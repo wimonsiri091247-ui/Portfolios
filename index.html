@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Wimonsiri Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter', sans-serif;
+      background:#f8f5ef;
+      color:#2d3528;
+      line-height:1.7;
+    }
+
+    :root{
+      --green:#556b2f;
+      --green-light:#708238;
+      --cream:#f8f5ef;
+      --white:#ffffff;
+      --shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    h1,h2,h3{
+      color:var(--green);
+    }
+
+    h2{
+      font-size:2.2rem;
+      margin-bottom:30px;
+      position:relative;
+      display:inline-block;
+    }
+
+    h2::after{
+      content:'';
+      width:60%;
+      height:3px;
+      background:var(--green-light);
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      border-radius:10px;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:rgba(248,245,239,0.95);
+      backdrop-filter:blur(8px);
+      z-index:999;
+      box-shadow:0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .nav-wrapper{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 0;
+    }
+
+    .logo{
+      font-size:1.1rem;
+      font-weight:700;
+      color:var(--green);
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#444;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:var(--green);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:linear-gradient(to right, #f8f5ef 50%, #edf1e5 50%);
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:4rem;
+      line-height:1.1;
+      margin-bottom:15px;
+    }
+
+    .student-id{
+      color:var(--green-light);
+      font-weight:600;
+      margin-bottom:15px;
+    }
+
+    .tagline{
+      font-size:1.2rem;
+      color:#555;
+      margin-bottom:30px;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:var(--green);
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .hero-btn:hover{
+      background:var(--green-light);
+      transform:translateY(-3px);
+    }
+
+    .hero-image{
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      object-fit:cover;
+      border:10px solid white;
+      box-shadow:var(--shadow);
+    }
+
+    /* ABOUT */
+
+    .about{
+      background:white;
+    }
+
+    .about p{
+      margin-bottom:20px;
+      color:#555;
+      font-size:1.05rem;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+      margin-top:40px;
+    }
+
+    .project-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+
+    .project-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .project-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content h3{
+      margin-bottom:10px;
+    }
+
+    .project-content p{
+      color:#666;
+    }
+
+    /* SKILLS */
+
+    .skills{
+      background:white;
+    }
+
+    .skill{
+      margin-bottom:25px;
+    }
+
+    .skill-title{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:8px;
+      font-weight:600;
+    }
+
+    .skill-bar{
+      width:100%;
+      height:12px;
+      background:#ddd;
+      border-radius:50px;
+      overflow:hidden;
+    }
+
+    .skill-fill{
+      height:100%;
+      background:linear-gradient(to right,var(--green),var(--green-light));
+      border-radius:50px;
+    }
+
+    /* CONTACT */
+
+    .contact-box{
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      margin-top:30px;
+    }
+
+    .contact-box p{
+      margin-bottom:15px;
+      font-size:1.05rem;
+    }
+
+    .contact-box a{
+      color:var(--green);
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#777;
+      font-size:0.9rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero{
+        background:#f8f5ef;
+        text-align:center;
+      }
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:3rem;
+      }
+
+      .hero-image img{
+        width:280px;
+        height:280px;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="container nav-wrapper">
+
+      <div class="logo">
+        Wimonsiri Portfolio
+      </div>
+
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-content">
+
+      <div class="hero-text">
+
+        <p class="student-id">
+          Student ID : 6650100170
+        </p>
+
+        <h1>
+          Wimonsiri<br>
+          Fuangaim
+        </h1>
+
+        <p class="tagline">
+          Marketing student passionate about brand storytelling
+        </p>
+
+        <a href="#contact" class="hero-btn">
+          Contact Me
+        </a>
+
+      </div>
+
+      <div class="hero-image">
+        <img src="https://via.placeholder.com/400" alt="Profile Image">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <div class="container">
+
+      <h2>About Me</h2>
+
+      <p>
+        Hello! I am Wimonsiri Fuangaim, a third-year Logistics and Transportation student with a passion for marketing, branding, and digital storytelling. I enjoy creating meaningful content that connects brands with audiences in creative and engaging ways.
+      </p>
+
+      <p>
+        My academic background has helped me develop skills in logistics systems, transportation planning, and customer-focused business strategies. I also enjoy learning about modern digital marketing trends and visual communication.
+      </p>
+
+      <p>
+        I believe creativity and strategy can work together to create impactful brand experiences. My goal is to continue improving my skills while building projects that combine innovation, design, and business thinking.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <div class="container">
+
+      <h2>Projects</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+
+          <img src="https://via.placeholder.com/500x300" alt="Project">
+
+          <div class="project-content">
+
+            <h3>AI Marketing Campaign</h3>
+
+            <p>
+              Created a social media campaign using AI-generated content and customer analytics to increase engagement and improve brand communication.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="project-card">
+
+          <img src="https://via.placeholder.com/500x300" alt="Project">
+
+          <div class="project-content">
+
+            <h3>Logistics Optimization</h3>
+
+            <p>
+              Analyzed transportation routes and logistics performance to reduce delivery time and improve operational efficiency.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="project-card">
+
+          <img src="https://via.placeholder.com/500x300" alt="Project">
+
+          <div class="project-content">
+
+            <h3>Brand Identity Design</h3>
+
+            <p>
+              Designed a minimalist brand concept with logo design, content planning, and storytelling-focused marketing visuals.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="skills" id="skills">
+
+    <div class="container">
+
+      <h2>Skills</h2>
+
+      <div class="skill">
+
+        <div class="skill-title">
+          <span>Digital Marketing</span>
+          <span>90%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:90%;"></div>
+        </div>
+
+      </div>
+
+      <div class="skill">
+
+        <div class="skill-title">
+          <span>Brand Storytelling</span>
+          <span>85%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:85%;"></div>
+        </div>
+
+      </div>
+
+      <div class="skill">
+
+        <div class="skill-title">
+          <span>Content Creation</span>
+          <span>88%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:88%;"></div>
+        </div>
+
+      </div>
+
+      <div class="skill">
+
+        <div class="skill-title">
+          <span>Logistics Analysis</span>
+          <span>80%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:80%;"></div>
+        </div>
+
+      </div>
+
+      <div class="skill">
+
+        <div class="skill-title">
+          <span>Graphic Design</span>
+          <span>75%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:75%;"></div>
+        </div>
+
+      </div>
+
+      <div class="skill">
+
+        <div class="skill-title">
+          <span>Communication</span>
+          <span>92%</span>
+        </div>
+
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:92%;"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <h2>Contact</h2>
+
+      <div class="contact-box">
+
+        <p>
+          📧 Email :
+          <a href="mailto:wimonsiri@email.com">
+            wimonsiri@email.com
+          </a>
+        </p>
+
+        <p>
+          💼 LinkedIn :
+          <a href="#">
+            linkedin.com/in/wimonsiri
+          </a>
+        </p>
+
+        <p>
+          📸 Instagram :
+          <a href="#">
+            @wimonsiri
+          </a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Wimonsiri Fuangaim. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
